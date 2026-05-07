@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+*{
+    box-sizing: border-box;
+}
+
+:root{
+    --background-color: #eef1f5;
+    --text-color: #212529;
+    --accent-color: #007bff;
+    --accent-hover: #0056b3;
+    --card-border: #e0e0e0;
+    --card-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+    --font-sans: "Inter", sans-serif;
+}
+
+body{
+    font-family: var(--font-sans);
+    background: linear-gradient(135deg, #eef1f5, #e3e7ed);
+    color: var(--text-color);
+    margin: 0;
+    padding: 2rem;
+    line-height: 1.6;
+}
+
+.wikipedia-container{
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.wikipedia-container h1{
+    font-size: 2.4rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.5px;
+}
+
+.subtitle{
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.search-input{
+    width: 100%;
+    padding: 1rem 3.5rem 1rem 1.5rem;
+    font-size: 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 50px;
+    background-color: white;
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s ease;
+}
+
+.search-input:hover{
+    border-color: var(--accent-color);
+}
+
+.search-input:focus{
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+.search-form{
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.search-form button{
+    position:absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    height: 40px;
+    width: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.search-form button:hover{
+    background-color: var(--accent-hover);
+    transform: translateY(-50%) scale(1.05);
+}
+
+.search-form button:active{
+    transform: translateY(-50%) scale(0.95);
+}
+
+.search-form button svg{
+    width: 18px;
+    height: 18px;
+}
+
+.result-container .result-item{
+    background-color: #ffffff;
+    border: 1px solid var(--card-border);
+    padding: 1.3rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.result-container .result-item:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 10px 16px rgba(0, 0, 0, 0.08);
+}
+
+.result-title{
+    font-size: 1.15rem;
+    margin: 0 0 0.4rem 0;
+    color: var(--text-color);
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.result-title:hover{
+    color: var(--accent-color);
+}
+
+.result-snippet{
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+.result-snippet .searchmatch{
+    font-weight: 600;
+    color: #212529;
+    background-color: rgba(0, 123, 255, 0.12);
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+.loader{
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid rgba(0, 123, 255, 0.2);
+    border-left-color: var(--accent-color);
+    margin: 2.5rem auto;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin{
+    to{
+        transform: rotate(360deg);
+    }
+}
